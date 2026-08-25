@@ -1,8 +1,9 @@
 # Zenn 編集カレンダー（Gemini 企画 · SSOT）
 
-**更新:** 2026-07-03（§4 Zenn 下書き並び · #16/#19 反映）  
+**更新:** 2026-08-09（Identity 探索への相互リンク）  
 **生成:** `docs/prompts/zenn-editorial-gemini.md`  
-**採否:** Claude/Cursor 突合済 · 提督執筆前提（Gemini 本文禁止）
+**採否:** Claude/Cursor 突合済 · 提督執筆前提（Gemini 本文禁止）  
+**Identity / ポジションのネタ源:** [`SUGUDASU_IDENTITY_EXPLORATION_BASE.md`](SUGUDASU_IDENTITY_EXPLORATION_BASE.md) §5 — Build 記事は技術結論を優先し、マーケ用スローガンを結論にしない。
 
 ---
 
@@ -70,7 +71,14 @@
 **#17 詳細:** [`docs/notes/ZENN_MASK_DRAFT_MEMO.md`](ZENN_MASK_DRAFT_MEMO.md) · **α v0.1.0 本番 2026-07-02** · #6 実例続編  
 **#19 詳細:** [`docs/notes/ZENN_TEST_DATA_DRAFT_MEMO.md`](ZENN_TEST_DATA_DRAFT_MEMO.md) · **初稿:** [`ZENN_ARTICLE_19_DRAFT.md`](ZENN_ARTICLE_19_DRAFT.md) · **Zenn 下書き 10月中旬**（5,233字 · 2026-07-03）· #6 実例続編（労務楔）  
 **#16 詳細:** [`ZENN_ARTICLE_16_DRAFT.md`](ZENN_ARTICLE_16_DRAFT.md) · [`SCHEDULE_MANSAKU_LP_MEMO.md`](SCHEDULE_MANSAKU_LP_MEMO.md) · **Zenn 下書き 10月上旬**（4,059字）  
-**#18 詳細:** Zenn は保留（note へ移管）· [`docs/notes/NOTE_OFFLINE_BROWSER_DRAFT_MEMO.md`](NOTE_OFFLINE_BROWSER_DRAFT_MEMO.md)
+**#18 詳細:** Zenn は保留（note へ移管）· [`docs/notes/NOTE_OFFLINE_BROWSER_DRAFT_MEMO.md`](NOTE_OFFLINE_BROWSER_DRAFT_MEMO.md)  
+**PDF記入（計画外 · 2026-08-09）:** 出発点→partial bake · [`ZENN_ARTICLE_PDF_FILL_DRAFT.md`](ZENN_ARTICLE_PDF_FILL_DRAFT.md) · [`ZENN_PDF_FILL_DRAFT_MEMO.md`](ZENN_PDF_FILL_DRAFT_MEMO.md)  
+**PDF画像抽出（2026-08-09）:** [`ZENN_ARTICLE_PDF_IMAGES_DRAFT.md`](ZENN_ARTICLE_PDF_IMAGES_DRAFT.md)  
+**Sticky Room 暗号（2026-08-10 · #15と別 · [非送信×ログイン記事](https://zenn.dev/sugudasu/articles/abe874966cf373) と同線・別問題）:** [`ZENN_ARTICLE_STICKY_ROOM_CRYPTO_DRAFT.md`](ZENN_ARTICLE_STICKY_ROOM_CRYPTO_DRAFT.md)  
+**Sync Identity（2026-08-10 · Identity≠ID/PASS · ストレージ方針は出さない）:** [`ZENN_ARTICLE_SYNC_IDENTITY_DRAFT.md`](ZENN_ARTICLE_SYNC_IDENTITY_DRAFT.md)  
+**Graph 決定論（2026-08-10 · UI未公開可）:** [`ZENN_ARTICLE_GRAPH_DRAFT.md`](ZENN_ARTICLE_GRAPH_DRAFT.md)  
+**変更確認 Zenn:** [`ZENN_ARTICLE_SMART_DIFF_DRAFT.md`](ZENN_ARTICLE_SMART_DIFF_DRAFT.md)  
+**PDF記入 · PDF画像:** [`ZENN_ARTICLE_PDF_FILL_DRAFT.md`](ZENN_ARTICLE_PDF_FILL_DRAFT.md) · [`ZENN_ARTICLE_PDF_IMAGES_DRAFT.md`](ZENN_ARTICLE_PDF_IMAGES_DRAFT.md)
 
 **避けること（共通）:** 競合名指し · 100%安全/完全対応 · 未実装機能 · Vibe Coding
 
