@@ -216,6 +216,8 @@ URL 案: `sync…/schedule`（LP）· `sync…/schedule/app`（監督ホーム�
 
 **方針:** 1 **現場** でモード選択（v3）。T13 は時間ベース専用のまま。Schedule は **日ベース第一級**。
 
+**§6 提督確定（2026-08-04 · Q3=B）:** 日ベース現場でも、行の `start`/`end` に **時刻を持てる**（任意）。時刻なし = 終日。週間 PDF・打設届の時間帯列に使う。連動の基本単位は引き続き **日**（分単位フル連動は時間ベースモード側）。**payload 正本:** [`SCHEDULE_PAYLOAD_V1.md`](SCHEDULE_PAYLOAD_V1.md)。詳細: [`schedule-pain-horizon-s6-gemini-RESULT.md`](schedule-pain-horizon-s6-gemini-RESULT.md) §5。
+
 ### 2-2. プロパティ（旧: 列は無限に増やせる）
 
 | 項目 | 内容 |
