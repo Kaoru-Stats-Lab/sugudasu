@@ -2446,18 +2446,19 @@
 
 | 項目 | 値 |
 |------|-----|
-| **status** | `approved` |
+| **status** | `executed` |
 | **target** | `core` |
 | **reason** | 提督 Commit&Push&Deploy — image-trim 固定枠モード v0.1 |
 | **change_summary** | `image-trim` 固定枠 · 保存矩形 · `IMAGE_TRIM_FIXED_FRAME_SPEC` · 台帳 §28-5 |
-| **local_build** | `pass`（`npm run release:pages:free` 予定） |
+| **local_build** | `pass`（`npm run release:pages:free` · budget consume 済） |
 | **deploy_count_today** | 1 |
-| **pages_build_budget_after** | （executed 後記入） |
+| **pages_build_budget_after** | 36/450（2026-08 · consume 済） |
 | **gates** | P1–P8 · 提督「Commit&Push&Deploy」 |
 | **approver** | 提督 |
 | **agent** | cursor |
 | **cf_project** | `sugudasu` |
-| **cf_deployment_id** | （push 後） |
+| **cf_deployment_id** | CF Pages auto（`f46b853` push origin main） |
+| **git_sha** | `f46b853` |
 | **smoke** | `/image-trim?mode=fixed` · 保存枠 · PNGコピー/保存 |
 
 ## DEPLOY-20260819-002
