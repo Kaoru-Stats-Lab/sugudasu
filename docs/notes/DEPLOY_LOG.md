@@ -2442,6 +2442,24 @@
 | **git_sha** | `399f27c` |
 | **smoke** | `/pdf-pick` ページ選択と「PDF記入で続ける」· `/pdf-fill` スキャン文字FAQ |
 
+## DEPLOY-20260825-002
+
+| 項目 | 値 |
+|------|-----|
+| **status** | `approved` |
+| **target** | `core` |
+| **reason** | 提督 Push&Deploy — commits 1–15（clipboard-trim PNG保存 · 判例 · docs）。`secret/` は dist 非同梱 |
+| **change_summary** | clipboard-trim v0.2 · CASE-013/014 · schedule/sync/content docs · secret は Git のみ（Pages 非公開） |
+| **local_build** | `pass`（`npm run release:pages:free` 予定） |
+| **deploy_count_today** | 2（P7 override · 提督明示） |
+| **pages_build_budget_after** | （executed 後記入） |
+| **gates** | P1–P6 · P7 override · 提督「1-15 Push&Deploy · secret以外Deploy可」 |
+| **approver** | 提督 |
+| **agent** | cursor |
+| **cf_project** | `sugudasu` |
+| **cf_deployment_id** | （push 後） |
+| **smoke** | `/clipboard-trim` PNG保存 · `/updates` · `/image-trim` |
+
 ## DEPLOY-20260825-001
 
 | 項目 | 値 |
