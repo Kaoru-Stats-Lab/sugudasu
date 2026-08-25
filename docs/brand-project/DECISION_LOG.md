@@ -9,6 +9,23 @@
 
 ---
 
+## 2026-08-22 — SVG→PNG 独立ツールは HOLD（CASE-2026-014）
+
+**決定事項**  
+ブラウザ内 SVG→PNG の独立コア HTML は今作らない（HOLD）。WebP変換・余白トリムへの SVG 入力混在、オールインワン変換は Reject。提出フォームが PNG 必須でも変換サイト新設の理由にしない。Web 職の日常 SVG を営業・事務の Pain と同一視しない。グラフは既存 PNG で閉じる。憲法本文は改正しない。
+
+**理由**  
+形式揃えは前工程だが、汎用「SVG PNG 変換」は CASE-009 型の紅海。営業・事務の遭遇はロゴ経由・低頻度。持ち帰り不足は CASE-013、提出条件は Q-09 Park。
+
+**関連ドキュメント**
+- [`../legal/CASE_LAW.md`](../legal/CASE_LAW.md#case-2026-014)
+- [`../legal/logs/2026-08-22_svg_to_png.md`](../legal/logs/2026-08-22_svg_to_png.md)
+- [`../legal/logs/2026-08-22_constitution_review.md`](../legal/logs/2026-08-22_constitution_review.md)
+- [`../notes/PRODUCT_IDEA_JUDGMENT_LEDGER.md`](../notes/PRODUCT_IDEA_JUDGMENT_LEDGER.md) §26
+- [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) Q-11
+
+---
+
 ## 2026-08-16 — 提出条件適合の置き場は既存出口に足さない（薄い1画面は Park）
 
 **決定事項**  
@@ -21,6 +38,7 @@
 - [`../notes/IMAGE_SUBMIT_FIT_DECISION_RECORD.md`](../notes/IMAGE_SUBMIT_FIT_DECISION_RECORD.md)
 - [`../notes/IMAGE_BATCH_RESIZE_SUBMIT_HOW_20261115.md`](../notes/IMAGE_BATCH_RESIZE_SUBMIT_HOW_20261115.md) §3
 - [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) Q-09
+- 観察追記 2026-08-16: [TomoLab note](https://note.com/rapid_knot7883/n/n77405921303e) は条件後出しの一次事例。Toolbox 一式・PDF圧縮・4段階軽量化は持ち込まない。読み型と横断観察は意思決定記録 §22–23
 
 ---
 
