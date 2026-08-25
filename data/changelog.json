@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-08-19",
+  "updatedAt": "2026-08-25",
   "policy": "docs/notes/DEV_TRANSPARENCY_RULES.md",
   "schema": {
     "audience": [
@@ -10,6 +10,29 @@
     "note": "internal=MECE開発台帳 · public=/updates に pickup · rollup=public の id へ紐づけ"
   },
   "entries": [
+    {
+      "id": "image-trim-fixed-frame-20260825",
+      "date": "2026-08-25",
+      "type": "feature",
+      "audience": "public",
+      "title": "画像切り出し — 固定枠モードを追加",
+      "body": "Win+Shift+S で撮った同じウィンドウのスクショを、保存した切り出し枠で毎回揃えられます。出力サイズモード（SNS・資料向け）は従来どおり。処理はブラウザ内です。",
+      "tools": [
+        "image-trim"
+      ]
+    },
+    {
+      "id": "image-trim-fixed-frame-internal-20260825",
+      "date": "2026-08-25",
+      "type": "feature",
+      "audience": "internal",
+      "title": "image-trim: 固定枠モード v0.1（保存矩形 · localStorage 最大5）",
+      "body": "sg-segment cover|fixed · 比例スケール · 破線マスク · §28-5 GO · IMAGE_TRIM_FIXED_FRAME_SPEC。v0.2 ガイド強化は未。",
+      "tools": [
+        "image-trim"
+      ],
+      "rollup": "image-trim-fixed-frame-20260825"
+    },
     {
       "id": "invoice-a8-yayoi-internal-20260819",
       "date": "2026-08-19",

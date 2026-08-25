@@ -1,6 +1,6 @@
 # プロダクトアイディア評価台帳 — ジャッジ基準SSOT
 
-**更新**: 2026-08-19  
+**更新**: 2026-08-22  
 **リポジトリ**: `C:\asl_dev\sugudasu`  
 **起源**: 20〜30代・ITリテラシー高め会社員の「面倒くさい」20選ディスカッション（店長 × ディレクター）
 
@@ -12,7 +12,8 @@
 > **2026-08-14:** 漢字拡大を **§22 Reject**（CASE-2026-009 · 未実装 · Hub Value では覆さない）。  
 > **2026-08-15:** PowerToys 一式移植を **§23 Reject**（CASE-2026-011 · 新規 HTML 0 · OCR Reject · Adapt/Crop は仮置きに今すぐ足さない）。  
 > **2026-08-15:** TXT-Crypter 型テキスト暗号URLを **§24 Reject**（CASE-2026-012 · コア新規HTMLなし · 仮置き暗号退避なし）。  
-> **2026-08-19:** `pdf-pick`（SUGUDASU ページ抜き）を **§25 GO** として正式登録。
+> **2026-08-19:** `pdf-pick`（SUGUDASU ページ抜き）を **§25 GO** として正式登録。  
+> **2026-08-22:** SVG→PNG 独立ツールを **§26 HOLD**（CASE-2026-014 · 混在 Reject）。
 
 > **「SUGUDASU適合」と「市場で勝てる」は別軸。**  
 > **常にマーケットイン。プロダクトアウトを避ける。**
@@ -77,13 +78,13 @@
 | 対象 | 条件が揃うまで待つ理由 |
 |------|------------------------|
 | **HEIC→JPG/PNG**（ブラウザ） | 検索は厚いが競合多 · 個人写真寄り · libheif 等の重量。PoC後に再判定 |
-| **SVG→PNG/JPG** 独立ツール | 場面はあるが M3 高 · 非送信差別化が弱い。trim への付帯は将来可 |
+| **SVG→PNG/JPG** 独立ツール | 場面はあるが M3 高 · 非送信差別化が弱い。**CASE-2026-014 HOLD**。trim への付帯も混在 Reject |
 | **PNG→SVG**（トレース） | 期待値・品質地獄。红海 |
 | **AVIF** 入出力 | 需要は後追い。Canvas 対応待ち |
 | Contrast / CSS Gen / **svg-opt** | vibe調査 PARK。png-to-webp 後でも優先度低 |
 | 画像OCR（印刷文字スクショのみ） | T05。重い·PC専用なら再検討。FAX/手書きは OUT |
 
-**次に手を出すなら:** `png-to-webp`（P1）。HEIC/SVGは市場再調査まで触らない。
+**次に手を出すなら:** `png-to-webp`（P1）。HEIC/SVGは市場再調査まで触らない。憲法判決: [CASE-2026-014](../legal/CASE_LAW.md#case-2026-014) · 台帳 §26。
 
 ---
 
@@ -854,20 +855,100 @@ CASE-2026-009: 「PDF 操作が無いから足す」では GO しない。独立
 
 ---
 
-## 26. 関連ドキュメント
+## 26. SVG→PNG 独立ツール — 2026-08-22
+
+| 項目 | 内容 |
+|------|------|
+| **id** | 未発行（`svg-to-png` 等を今切らない） |
+| **判定** | **HOLD**（独立 HTML）· **Reject**（既存変換/トリムへ混在 · オールインワン） |
+| **判例** | [`CASE-2026-014`](../legal/CASE_LAW.md#case-2026-014) |
+| **ログ** | [`../legal/logs/2026-08-22_svg_to_png.md`](../legal/logs/2026-08-22_svg_to_png.md) |
+| **市場** | 適合○ · M3 高 · Web 職の便宜 ≠ P-C の反復 |
+| **次手** | `png-to-webp`（P1）が先。再審は Convertio に預けられない反復の証明 |
+
+### 26-1. 営業・事務の遭遇（立法事実）
+
+Web 職は否応なく SVG に当たる。営業・事務は拡張子名では探さない。(1) 広報のロゴキット (2) サイトのマーク保存 (3) 印刷入稿 (4) たまに Office の図を SVG 保存。日常の「貼れない画像」の主犯は WebP。検索語は「ロゴ パワポ 貼れない」。
+
+---
+
+## 28. ブラウザ内スクショ／画面録画（固定画角・取説動画）— 2026-08-25
+
+**提案:** ブラウザアプリで任意サイズ・任意場所のスクショと動画レコード。取説の動画版、客先提出用に同じ大きさ・同じ画角で残したい。
+
+### 28-1. 役員会（要約）
+
+| 役 | 評決 | 要点 |
+|----|------|------|
+| **CPO** | No-GO | Pain は本物だが、仕事の本体は「撮る」ではなく「同じ枠で残す」。後者は既存 `image-trim` / `clipboard-trim` / `annotate` の延長。前者は OS キャプチャ製品カテゴリ |
+| **CTO** | No-GO | `getDisplayMedia` + MediaRecorder は技術的に可能だが、権限ダイアログ・共有インジケータ・タブ/ウィンドウ選択・長尺メモリは F5 と期待値を壊す。任意場所は拡張/ネイティブ領域 |
+| **CMO** | No-GO | M3 高い。Win+Shift+S · Cmd+Shift+5 · ShareX · Loom · Snagit · 拡張が筋肉記憶。非送信は競合も満たす（CASE-009） |
+| **Senior UI/UX** | No-GO | 「任意サイズで任意場所」は設定地獄になりやすい。固定プリセットだけに削ると製品名が死ぬ |
+| **HCI / Cognitive** | No-GO | 取説動画は制作フロー（台本・編集・音声）。SUGUDASU の「開く→使う→閉じる」滞在様式と対立 |
+| **憲法監査** | Reject（一式） | Domain 前工程逸脱リスク · Anti「複雑にしない」· T17 HOLD 先例 · CASE-009 コモディティ線 |
+
+### 28-2. Persona → Pain → 市場 → F → ラベル
+
+| 層 | 判定 |
+|----|------|
+| **Persona** | 総務・サポート・営業の「客先資料用スクショ」はペルソナ内。取説動画クリエイターは外縁 |
+| **Pain** | 画角・サイズのばらつきは実在。ただし解決手段は「キャプチャアプリ新設」より「撮ったあと固定枠に揃える」が主 |
+| **市場** | M1○ · M2×（非送信が楔にならない）· **M3◎高** · M4×（OS標準が先）· M5△（annotate 直前だが弱い） |
+| **F1–F4** | 短尺ローカルなら適合可 |
+| **F5** | 権限・領域選択・録画編集で 3 分課題を超えやすい |
+| **F6** | 静止画は弱く可。動画マニュアルは印刷/PDF価値が主座にならない |
+| **ラベル** | **Reject**（独立のスクショ＋録画ブラウザアプリ） |
+
+### 28-3. 縮小案の扱い
+
+| 縮小案 | 判定 |
+|--------|------|
+| クリップボード画像 → **保存矩形**で同じ画角を繰り返し切り出し（Workflow A） | **GO** — `image-trim` 固定枠モード拡張 · 新規 id なし · SSOT: [`IMAGE_TRIM_FIXED_FRAME_SPEC.md`](IMAGE_TRIM_FIXED_FRAME_SPEC.md) |
+| クリップボード画像 → 固定**出力**サイズ／アスペクトのみ（cover-fit 既存） | **出荷済** — 既存 `image-trim` 出力サイズモードで充足 |
+| ブラウザ内ショート録画→GIF（T17） | **HOLD 維持**（着手しない） |
+| 取説動画の編集・音声・タイムライン | **Outside Scope** |
+
+### 28-4. 決定（独立スイート）
+
+| 項目 | 値 |
+|------|-----|
+| **判定** | **Reject**（提案どおりの一式） |
+| **先例** | T17 HOLD · CASE-2026-009 · CASE-2026-011（カテゴリ一式） |
+| **ログ** | [`../legal/logs/2026-08-25_browser_capture_suite.md`](../legal/logs/2026-08-25_browser_capture_suite.md) |
+| **次手** | 固定枠は §28-5 へ。録画スイートは作らない |
+
+### 28-5. 固定枠モード（`image-trim` 拡張）— 2026-08-25
+
+**Pain:** Win+Shift+S は領域座標を保存できない。客先提出・取説用に**同じ矩形**で切り出したい。
+
+**Workflow A（採用）:** OS で同じウィンドウ全体を撮る → 貼付 → 保存矩形 `{x,y,w,h}` を適用（比例スケール可）→ ガイド確認 → PNG コピー/保存。
+
+| 項目 | 値 |
+|------|-----|
+| **判定** | **GO**（DD 確定 · 実装は Backlog §1-18） |
+| **載せ先** | 既存 `image-trim` · `sg-segment` で「出力サイズ｜固定枠」 |
+| **新規 id** | **なし** |
+| **境界** | 提出長辺/容量（IMAGE_SUBMIT_FIT Reject）· ブラウザ内キャプチャ/録画 · 新規 HTML 禁止 |
+| **SSOT** | [`IMAGE_TRIM_FIXED_FRAME_SPEC.md`](IMAGE_TRIM_FIXED_FRAME_SPEC.md) |
+| **実装** | **v0.1 出荷済**（v0.2 ガイド強化は未） |
+
+---
+
+## 29. 関連ドキュメント
 
 | パス | 内容 |
 |------|------|
 | `secret/file-transfer/README.md` | **Secret ファイル送信** · Workers シグナリング |
 | `docs/products/mention/` | **Mention** 設計正本（README · philosophy · specification） |
 | `docs/notes/PDF_PICK_SPEC.md` | ページ抜き · 台帳 §25 GO |
+| `docs/notes/IMAGE_TRIM_FIXED_FRAME_SPEC.md` | image-trim 固定枠モード · 台帳 §28-5 GO |
 | `docs/products/pdf-fill/` | **PDF記入** 設計正本（README · philosophy · specification · ui-ux · technical-design · decisions） |
 | `docs/notes/DRAFT_ASSIGNMENT_PRODUCT_NOTE.md` | 希望順位割当 · ユースケース · 境界 |
 | `docs/notes/LOTTERY_PRIZE_LAW_TOOL_SPEC.md` | lottery 実装SSOT |
 | `docs/notes/JSON_VIEW_SPEC.md` | json-view · **§7b XML/HTML HOLD** |
 | `docs/legal/CASE_LAW.md` CASE-2026-009 | 漢字拡大 Reject · カタログ線引き |
 | `docs/legal/CASE_LAW.md` CASE-2026-011 | PowerToys 一式 Reject · 新規 HTML 0 · OCR |
-| `docs/legal/CASE_LAW.md` CASE-2026-012 | TXT-Crypter 型暗号URL Reject |
+| `docs/legal/CASE_LAW.md` CASE-2026-014 | SVG→PNG HOLD · 混在 Reject |
 | `docs/notes/REVENUECAT_SOSA_SUGUDASU_SSOT.md` | SOSA調査ログ + GTM/UX転用SSOT |
 | `docs/notes/SUGUDASU_SYNC_LINE.md` | Sync ライン正本 · 旗艦 Schedule |
 | `docs/notes/TACTICS_BOARD_PRODUCT_NOTE.md` | ZoneBoard へのポインタ（正本: `C:\asl_dev\zoneboard`） |

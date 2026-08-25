@@ -2442,6 +2442,24 @@
 | **git_sha** | `399f27c` |
 | **smoke** | `/pdf-pick` ページ選択と「PDF記入で続ける」· `/pdf-fill` スキャン文字FAQ |
 
+## DEPLOY-20260825-001
+
+| 項目 | 値 |
+|------|-----|
+| **status** | `approved` |
+| **target** | `core` |
+| **reason** | 提督 Commit&Push&Deploy — image-trim 固定枠モード v0.1 |
+| **change_summary** | `image-trim` 固定枠 · 保存矩形 · `IMAGE_TRIM_FIXED_FRAME_SPEC` · 台帳 §28-5 |
+| **local_build** | `pass`（`npm run release:pages:free` 予定） |
+| **deploy_count_today** | 1 |
+| **pages_build_budget_after** | （executed 後記入） |
+| **gates** | P1–P8 · 提督「Commit&Push&Deploy」 |
+| **approver** | 提督 |
+| **agent** | cursor |
+| **cf_project** | `sugudasu` |
+| **cf_deployment_id** | （push 後） |
+| **smoke** | `/image-trim?mode=fixed` · 保存枠 · PNGコピー/保存 |
+
 ## DEPLOY-20260819-002
 
 | 項目 | 値 |

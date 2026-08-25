@@ -676,6 +676,33 @@ Mask · png-to-webp · normalize 事務訴求の方が **非送信差別化と S
 
 ---
 
+### 1-18. `image-trim` — 固定枠モード拡張（**GO · DD済 · 未実装** · 2026-08-25）
+
+**起源:** 台帳 §28 役員会 — 独立キャプチャ/録画スイートは Reject。客先提出・取説の「同じ画角」Pain は Workflow A で既存 id へ。  
+**SSOT:** [`docs/notes/IMAGE_TRIM_FIXED_FRAME_SPEC.md`](notes/IMAGE_TRIM_FIXED_FRAME_SPEC.md) · Ledger §28-5  
+**id:** `image-trim`（**新規 id なし** · hub カード追加なし）
+
+**解決する悩み**  
+Win+Shift+S で同じウィンドウを撮っても、**切り出し矩形を毎回手で合わせ直す**のが面倒 — 保存枠 + ガイドで PNG を揃える。
+
+**境界（載せない）**  
+提出長辺/容量（IMAGE_SUBMIT_FIT Reject）· ブラウザ内キャプチャ/録画 · clipboard-trim への手動矩形統合。
+
+#### 実装 TODO
+
+- [x] **v0.1** `sg-segment`（出力サイズ｜固定枠）· ソース矩形 UI · プリセット CRUD（localStorage 最大5）· 比例スケール · 破線+マスク · コピー/保存
+- [ ] **v0.2** コーナークロスヘア · 前回ゴースト · グリッド · スケール警告
+- [ ] FAQ / リード文追記（固定枠の説明1行 · hub 検索語彙は任意）
+- [ ] Architecture Validation 着手前 · `validate:tool-naming`（id 不変）
+
+#### 受け入れ条件（v0.1）
+
+- 同一ウィンドウスクショ 3 枚で、保存枠適用後に同一ピクセル領域が再現できる
+- DevTools で画像 POST なし
+- 既存 cover-fit モードの挙動が退行しない
+
+---
+
 ### 1-17. `mention` — Mention by SUGUDASU（**条件付き GO · 設計済 · α実装** · 2026-07-28）
 
 | 項目 | 内容 |
@@ -1257,7 +1284,8 @@ $$\text{収益} = \underbrace{\text{セッション数}}_{\text{A 認知}} \time
 14. **§1-15** 新規 `mask` — スクショ機密消し（Canvas · 非送信）
 15. **§1-14** `png-to-webp` — WebP 圧縮（T09b · 調査済）
 15b. **§1-16** `pdf-fill` — SUGUDASU PDF記入（**GO · 設計済** · 台帳 §19）  
-15c. **`pdf-pick`** — ページ抜き（**GO** · 台帳 §25 · [`PDF_PICK_SPEC.md`](notes/PDF_PICK_SPEC.md)）
+15c. **`pdf-pick`** — ページ抜き（**GO** · 台帳 §25 · [`PDF_PICK_SPEC.md`](notes/PDF_PICK_SPEC.md)）  
+15d. **§1-18** `image-trim` 固定枠モード — 保存矩形 + ガイド（**GO · DD済** · 台帳 §28-5 · [`IMAGE_TRIM_FIXED_FRAME_SPEC.md`](notes/IMAGE_TRIM_FIXED_FRAME_SPEC.md)）
 
 ### P2（通常優先）
 

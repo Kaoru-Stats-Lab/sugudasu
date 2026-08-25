@@ -22,6 +22,9 @@
     <style>
         #trim-canvas { touch-action: none; cursor: grab; max-width: 100%; display: block; margin: 0 auto; background: #0f172a; border-radius: 0.75rem; }
         #trim-canvas.is-dragging { cursor: grabbing; }
+        #trim-canvas.mode-fixed { cursor: crosshair; }
+        #trim-canvas.mode-fixed.can-move { cursor: move; }
+        #trim-canvas.mode-fixed.is-resizing { cursor: nwse-resize; }
         .trim-preset[aria-pressed="true"] { border-color: #6366f1; background: #eef2ff; color: #3730a3; }
         .trim-category[aria-pressed="true"] { border-color: #4f46e5; background: #eef2ff; color: #3730a3; }
     </style>
@@ -36,10 +39,10 @@
             <p data-sg-privacy-badge data-subject="画像" data-extra="SNS · 資料貼付" class="text-[11px] font-bold text-violet-700 bg-violet-50 border border-violet-200 inline-block px-3 py-1 rounded-full"></p>
         <div class="sg-tool-lead-deck">
             <p class="sg-tool-lead">
-                SNSカバーや資料用に、<strong>指定サイズちょうど</strong>へ切り出します。枠は動かさず、画像を動かして合わせます。
+                SNSカバーや資料用の<strong>指定サイズ</strong>、またはスクショの<strong>保存枠</strong>で切り出します。画像はサーバーに送りません。
             </p>
             <p class="sg-tool-lead">
-                機密を隠すなら先に <a href="annotate.html" class="text-violet-800 underline font-semibold">赤入れ</a>。余白だけ落として貼るなら <a href="clipboard-trim.html" class="text-violet-800 underline font-semibold">余白トリム</a>。画像はサーバーに送りません。
+                機密を隠すなら先に <a href="annotate.html" class="text-violet-800 underline font-semibold">赤入れ</a>。余白だけ落として貼るなら <a href="clipboard-trim.html" class="text-violet-800 underline font-semibold">余白トリム</a>。
             </p>
         </div>
     
@@ -59,7 +62,14 @@
     <p id="trim-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2" role="alert"></p>
 
     <section id="editor-panel" class="hidden space-y-4">
-        <section class="sg-card p-4 space-y-3">
+        <div class="sg-segment sg-segment--cols-2 sg-segment--mode-cover sg-segment--notion-soft" id="trim-mode-segment" role="tablist" aria-label="切り出しモード">
+            <span class="sg-segment__pill" aria-hidden="true"></span>
+            <button type="button" role="tab" class="sg-segment__btn" data-segment-value="cover" aria-selected="true">出力サイズ</button>
+            <button type="button" role="tab" class="sg-segment__btn" data-segment-value="fixed" aria-selected="false">固定枠</button>
+        </div>
+        <p class="sg-segment-hint text-[11px] text-slate-600" id="trim-mode-hint" role="note"></p>
+
+        <section id="output-size-panel" class="sg-card p-4 space-y-3">
             <h2 class="text-sm font-bold text-slate-900">出力サイズ</h2>
             <div class="space-y-2">
                 <p class="text-[11px] font-semibold text-slate-500">カテゴリ</p>
@@ -100,6 +110,28 @@
             <p id="upscale-warning" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">元画像より大きい出力です。画質が粗くなる場合があります。</p>
         </section>
 
+        <section id="fixed-frame-panel" class="sg-card p-4 space-y-3 hidden">
+            <h2 class="text-sm font-bold text-slate-900">保存枠</h2>
+            <p class="text-[11px] text-slate-500 leading-relaxed">Win+Shift+S で<strong>同じウィンドウ全体</strong>を撮り、貼付のたびに同じ矩形を当てはめます。ドラッグで範囲指定 · 矢印キーで 1px 調整（Shift で 10px）。</p>
+            <div class="flex flex-wrap gap-2 items-center">
+                <label class="text-[11px] font-semibold text-slate-600 shrink-0" for="frame-preset-select">保存枠</label>
+                <select id="frame-preset-select" class="text-xs rounded-md border border-slate-300 px-2 py-1.5 min-w-[10rem] flex-1 max-w-xs">
+                    <option value="">— 枠を選ぶ —</option>
+                </select>
+                <button type="button" id="btn-save-frame" class="sg-btn-secondary text-xs py-1.5 px-3">現在の枠を保存</button>
+                <button type="button" id="btn-delete-frame" class="text-xs font-semibold text-rose-600 underline disabled:opacity-40" disabled>削除</button>
+            </div>
+            <div id="frame-save-form" class="hidden rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 space-y-2">
+                <p class="text-[11px] font-semibold text-slate-600">枠の名前</p>
+                <div class="flex flex-wrap gap-2 items-center">
+                    <input id="frame-preset-name" type="text" maxlength="24" class="flex-1 min-w-[8rem] rounded-md border border-slate-300 px-2 py-1.5 text-xs" placeholder="例: 客先ポータル上部">
+                    <button type="button" id="btn-frame-save-confirm" class="sg-btn-primary text-xs py-1.5 px-3">保存</button>
+                    <button type="button" id="btn-frame-save-cancel" class="text-xs text-slate-500 underline">キャンセル</button>
+                </div>
+            </div>
+            <p id="frame-preset-hint" class="text-[11px] text-slate-500">矩形: —</p>
+        </section>
+
         <section class="sg-card p-4 space-y-3">
             <div class="flex flex-wrap gap-2 items-center">
                 <button type="button" id="btn-download" class="sg-btn-primary text-xs py-2 px-3" disabled>↓ PNG保存</button>
@@ -107,7 +139,7 @@
                 <button type="button" id="btn-reset-view" class="sg-btn-secondary text-xs py-2 px-3" disabled>リセット</button>
                 <button type="button" id="btn-clear" class="text-xs font-semibold text-slate-500 underline ml-auto">別の画像</button>
             </div>
-            <div class="flex flex-wrap items-center gap-3">
+            <div id="cover-controls" class="flex flex-wrap items-center gap-3">
                 <label class="flex items-center gap-2 text-xs text-slate-700 flex-1 min-w-[12rem]">
                     <span class="font-semibold shrink-0">拡大</span>
                     <input type="range" id="zoom-slider" class="w-full accent-indigo-600" min="100" max="300" value="100" step="1" disabled>
@@ -118,9 +150,12 @@
             <div id="canvas-host" class="rounded-xl border border-slate-200 bg-slate-900/90 p-2 overflow-hidden">
                 <canvas id="trim-canvas" width="640" height="360" aria-label="切り出しプレビュー"></canvas>
             </div>
-            <p class="text-[11px] text-slate-500 leading-relaxed">
+            <p id="canvas-footnote-cover" class="text-[11px] text-slate-500 leading-relaxed">
                 枠の外は切り捨てられます。余白は出ないよう、画像は常に枠いっぱいです。
                 ダブルクリックで中央に戻します。機密を隠すのは <a href="annotate.html" class="text-violet-800 underline">赤入れ</a> で。
+            </p>
+            <p id="canvas-footnote-fixed" class="hidden text-[11px] text-slate-500 leading-relaxed">
+                保存枠はこの端末のブラウザにだけ残ります。Win+Shift+S で<strong>同じウィンドウ全体</strong>を撮って貼り付けてください。機密を隠すのは <a href="annotate.html" class="text-violet-800 underline">赤入れ</a> で。
             </p>
         </section>
     </section>
@@ -142,6 +177,18 @@
                 <summary>赤入れ（機密消し）との違いは？</summary>
                 <div class="mt-3 text-xs leading-relaxed text-slate-600 pt-2 border-t border-slate-200/60">
                     <p><a href="annotate.html" class="text-violet-800 underline">赤入れ</a>はぼかしや黒塗りで機密を隠す編集ツールです。画像切り出しは<strong>指定サイズへの切り出し専用</strong>です。スクショを隠してからサイズを整える流れで併用できます。</p>
+                </div>
+            </details>
+            <details class="sg-faq">
+                <summary>固定枠モードとは？（Win+Shift+S 向け）</summary>
+                <div class="mt-3 text-xs leading-relaxed text-slate-600 pt-2 border-t border-slate-200/60">
+                    <p>同じウィンドウのスクショを貼るたび、<strong>保存した切り出し範囲</strong>を自動で当てはめます。出力サイズモードは Instagram 1:1 など決まった<strong>出力解像度</strong>向けです。</p>
+                </div>
+            </details>
+            <details class="sg-faq">
+                <summary>余白トリムとの違いは？</summary>
+                <div class="mt-3 text-xs leading-relaxed text-slate-600 pt-2 border-t border-slate-200/60">
+                    <p><a href="clipboard-trim.html" class="text-violet-800 underline">余白トリム</a>は周囲の余白を<strong>自動で削ります</strong>。固定枠はあなたが決めた範囲を<strong>繰り返し切り出します</strong>。</p>
                 </div>
             </details>
             <details class="sg-faq">
@@ -167,6 +214,7 @@
 </section>
 
 <div id="sg-chrome-bottom"></div>
+<script src="../assets/sugudasu-segment.js"></script>
 <script src="../assets/sugudasu-shell.js"></script>
 <script type="module" src="../assets/image-trim-app.js"></script>
 </body>
