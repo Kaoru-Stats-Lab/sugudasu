@@ -2495,8 +2495,8 @@
 | **approver** | 提督 |
 | **agent** | cursor |
 | **cf_project** | `sugudasu` |
-| **cf_deployment_id** | CF Pages auto（push origin main · ahead batch） |
-| **git_sha** | （push 後に確定） |
+| **cf_deployment_id** | CF Pages auto（`110ee5f` push origin main） |
+| **git_sha** | `110ee5f` |
 | **smoke** | `/clipboard-trim` PNG保存 · `/updates` · dist に secret なし |
 
 ## 変更履歴
