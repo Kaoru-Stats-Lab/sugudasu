@@ -311,8 +311,10 @@ schedule_site_guests
 |------------|--------|
 | `sortKey` | フラット順序（サブアイテムは親直後 · Notion「同階層に並べる」） |
 | `shiftMode` | `overlap_shift` \| **`maintain_gap`**（既定）\| `none` |
-| `mode` | v1 は **`day` のみ** · `datetime` は v1.1（T13 と役割分担） |
+| `mode` | v1 は **`day` のみ**（モード切替 `"datetime"` は **v1.1**）· **任意時刻フィールドは v1 可** — [`SCHEDULE_PAYLOAD_V1.md`](SCHEDULE_PAYLOAD_V1.md) |
 | `schemaVersion` | 整数 · 破壊的変更時のみ +1 |
+
+**payload 正本（凍結）:** [`SCHEDULE_PAYLOAD_V1.md`](SCHEDULE_PAYLOAD_V1.md) · typedef `tmp/schedule-split-pane-poc/lib/payload-types.mjs`
 
 ### 3-2.1 提督確定 — 提出物 · ビュー · 導入（2026-06-29 · Gemini 追問）
 
@@ -438,6 +440,8 @@ schedule_site_guests
 | **Canvas 不使用（v1）** | a11y · DOM と表の対応が難しい |
 | **SVG + HTML 表** | Notion に近い · 印刷/CSS 継承 |
 
+**OSS 再確認（2026-08-04）:** KANNA クローン / SVAR·ReUI（React）/ DHTMLX CE / frappe は **採用しない**。sugudasu Sync は静的 HTML + vanilla。Gantt 本体は自前 DOM。日付小ライブラリのみ可。連動は常に自前 engine。詳細は計画「Schedule payload and PoC」。
+
 ### 5-2. デザイン SSOT
 
 実装前に必読: [`DESIGN_NOTION_SUGUDASU_ADAPT.md`](DESIGN_NOTION_SUGUDASU_ADAPT.md) · [`DESIGN_GUIDELINE_SYNC.md`](../DESIGN_GUIDELINE_SYNC.md)
@@ -475,9 +479,9 @@ schedule_site_guests
 | # | 成果物 | ゲート |
 |---|--------|--------|
 | 0-1 | 本ファイル · §3-4–3-5 | **✅ 提督確定（2026-06-29）** |
-| 0-2 | `SCHEDULE_TOOL_SPEC.md` v3 改訂 | 着手可 |
-| 0-3 | DDL 案（org · members · site_members · **site_guests**） | 0-2 と並行 |
-| 0-4 | payload v1 typedef | 0-2 と並行 |
+| 0-2 | `SCHEDULE_TOOL_SPEC.md` v3 改訂 | 部分（payload は PAYLOAD_V1 に分離） |
+| 0-3 | DDL 案（org · members · site_members · **site_guests**） | 未 · Sync 前 |
+| 0-4 | payload v1 typedef | **✅ 2026-08-04** [`SCHEDULE_PAYLOAD_V1.md`](SCHEDULE_PAYLOAD_V1.md) |
 
 **提督判断（確定）:**
 
@@ -489,7 +493,7 @@ schedule_site_guests
 | Q1c | 1現場の監督 | **M:N**（1人/複数人どちらも可） |
 | Q2 | 排他 B案 | **はい**（編集開始/保存/編集終了 · 現場ごと1編集者） |
 | Q3 | 外部閲覧 URL | **はい**（ログイン不要 · noindex） |
-| Q4 | datetime v1 | **いいえ**（v1.1 · まず日ベース） |
+| Q4 | datetime **モード** v1 | **いいえ**（v1.1 · まず日ベース）· **任意時刻フィールドは v1 可**（§6 Q3=B · [`SCHEDULE_PAYLOAD_V1.md`](SCHEDULE_PAYLOAD_V1.md)） |
 | Q5 | 非担当監督の他現場 | **閲覧のみ** |
 | Q6 | ゲスト（下請け） | **要** — 招待制 · 招待現場のみ表示/編集 · **監督10席に含めない** |
 | Q6a | ゲスト cap | **20 / 組織** · **5 / 現場**（¥200 に含む） |
@@ -500,7 +504,7 @@ schedule_site_guests
 
 | # | 内容 |
 |---|------|
-| A-1 | `tmp/schedule-split-pane-poc/` — 静的 HTML + モジュール · `npm run poc:schedule-split-pane` · 仕様 [`SCHEDULE_SPLIT_PANE_POC_SPEC.md`](SCHEDULE_SPLIT_PANE_POC_SPEC.md) · **議論ログ** [`SCHEDULE_SPLIT_PANE_DECISION_LOG.md`](SCHEDULE_SPLIT_PANE_DECISION_LOG.md) |
+| A-1 | `tmp/schedule-split-pane-poc/` — 静的 HTML + モジュール · `npm run poc:schedule-split-pane` · 仕様 [`SCHEDULE_SPLIT_PANE_POC_SPEC.md`](SCHEDULE_SPLIT_PANE_POC_SPEC.md) · **議論ログ** [`SCHEDULE_SPLIT_PANE_DECISION_LOG.md`](SCHEDULE_SPLIT_PANE_DECISION_LOG.md) · **復元済 2026-08-04**（gitignore · ゲート A 手渡し [`SCHEDULE_GATE_A_HANDOFF.md`](SCHEDULE_GATE_A_HANDOFF.md)） |
 | A-2 | ダミー 20 行 · サブアイテム 5 · スクロール同期 |
 | A-3 | 棒 DnD → 表の日付更新（エンジンはスタブ） |
 | A-4 | 週/月ズーム切替 |

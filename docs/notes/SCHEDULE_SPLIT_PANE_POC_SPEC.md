@@ -1,12 +1,13 @@
 # Schedule 分割ペイン PoC — 仕様（Phase A）
 
-**更新:** 2026-06-29  
-**コード:** `tmp/schedule-split-pane-poc/`  
+**更新:** 2026-08-04  
+**コード:** `tmp/schedule-split-pane-poc/`（gitignore · ローカル PoC · git `148bb7e^` から復元 + 時刻対応）  
 **起動:** `npm run poc:schedule-split-pane` → http://localhost:8092/tmp/schedule-split-pane-poc/  
+**payload 正本:** [`SCHEDULE_PAYLOAD_V1.md`](SCHEDULE_PAYLOAD_V1.md) · `lib/payload-types.mjs`  
 **上位計画:** [`SCHEDULE_V3_MASTER_PLAN.md`](SCHEDULE_V3_MASTER_PLAN.md) · 提督確定は §3-2.1  
 **議論ログ（WHY）:** [`SCHEDULE_SPLIT_PANE_DECISION_LOG.md`](SCHEDULE_SPLIT_PANE_DECISION_LOG.md) — Agent は判断迷い時に先に読む
 
-> **位置づけ:** frappe-gantt 路線は凍結。Notion「タイムライン + テーブル」の **UI 殻** を検証する PoC。エンジンは `engine-stub.mjs`、Sync は未接続。
+> **位置づけ:** frappe-gantt 路線は凍結。**OSS Gantt 不使用**（自前 DOM）。Notion「タイムライン + テーブル」の **UI 殻** を検証する PoC。エンジンは `engine-stub.mjs`、Sync は未接続。
 
 ---
 
@@ -73,11 +74,12 @@
 | 項目 | 仕様 |
 |------|------|
 | **データ** | `dependencies[]` は常に保持（工区内 FS チェーン） |
-| **既定** | `viewState.dependenciesEnabled: false` — **自動シフト OFF** |
-| **opt-in** | ツールバー「依存連動」ON → `maintain_gap` で伝播 |
+| **既定** | `viewState.dependenciesEnabled: true` — **日付連動 ON**（MVP · チェックで OFF 可） |
+| **opt-in** | つながり未作成なら連動なし · 作成＝連動意図。ツールバーで日付連動 OFF 可 |
+| **作成 / 解除** | バー右端 ● → 後続へドラッグ · 曲線中央 × |
 | **モード** | v1 UI は ON/OFF のみ。ON 時は `maintain_gap` 固定 |
 | **稼働日** | `countWeekends: false` 時はシフト後を稼働日に寄せ、工事日数維持 |
-| **矢印** | UI 非表示（PoC） |
+| **矢印** | FS 曲線 SVG（KANNA 風） |
 | **循環** | `add_dependency` 時に拒否 |
 
 伝播トリガ: `move_bar` · `resize_bar`（終了変化）· `edit_cell`（終了変化）— 先行 `end` の delta を後続へ。
