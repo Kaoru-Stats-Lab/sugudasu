@@ -1,9 +1,9 @@
-# Gemini依頼用（完成版）: note連載 #8 mask実践編
+# Gemini依頼用（完成版）: note連載 #8 赤入れ実践編
 
 **用途:** Geminiにそのまま投入して #8 初稿を生成する  
-**話数:** note連載 #8（製品別編1本目 / mask実践）  
-**更新:** 2026-07-02  
-**参照:** [`note-browser-series-gemini-ROLE.md`](note-browser-series-gemini-ROLE.md) · [`../notes/NOTE_BROWSER_SERIES_OUTLINE.md`](../notes/NOTE_BROWSER_SERIES_OUTLINE.md) · [`note-browser-series-ep07-boundary-gemini-prompt.md`](note-browser-series-ep07-boundary-gemini-prompt.md)
+**話数:** note連載 #8（製品別編1本目 / 赤入れ実践）  
+**更新:** 2026-08-03（mask → annotate / 赤入れ）  
+**参照:** [`note-browser-series-gemini-ROLE.md`](note-browser-series-gemini-ROLE.md) · [`../notes/NOTE_BROWSER_SERIES_OUTLINE.md`](../notes/NOTE_BROWSER_SERIES_OUTLINE.md) · [`../notes/NOTE_ARTICLE_BROWSER_08_DRAFT.md`](../notes/NOTE_ARTICLE_BROWSER_08_DRAFT.md) · [`../products/annotate/overview.md`](../products/annotate/overview.md)
 
 ---
 
@@ -16,36 +16,44 @@
 【連載情報】
 - 連載名: ブラウザはなにをするものぞ
 - 話数: #8（製品別編）
-- テーマ: mask（スクショ機密消し）を実務で使い分ける
-- 読者の疑問: 「黒塗り・モザイク・スタンプ、どれをどう使えば事故を減らせる？」
+- テーマ: 赤入れ（スクショ機密消し＋注釈）を実務で使い分ける
+- 読者の疑問: 「黒塗り・ぼかし・モザイク、どれをどう使えば事故を減らせる？」
+
+【命名（必須）】
+- ユーザー向け呼称: 赤入れ（概念名）
+- プロダクト名が必要なときだけ: SUGUDASU 赤入れ
+- URL: https://sugudasu.com/annotate
+- 禁止: mask / マスク（旧名）を本文の主役にしない。slug `annotate` もユーザー向けに見せない
 
 【読者設定】
 - 非IT層（事務・幹事・バックオフィス）
 - マニュアル作成・障害報告・外注依頼資料でスクショを使う
-- 「とりあえずスタンプで隠したつもり」事故を防ぎたい
+- 「ぼかしたつもり」「枠で囲んだから大丈夫」「SAMPLEスタンプで隠したつもり」事故を防ぎたい
 
 【今回の到達目標】
 読了後に読者が次を実行できる状態にする。
-1) 黒塗り / モザイク / スタンプの用途を使い分けられる
-2) 「スタンプだけでは隠れない」を理解できる
+1) 黒塗り / ぼかし / モザイクの用途を使い分けられる
+2) 「矢印・枠・スタンプだけでは隠れない」を理解できる
 3) 作業前後チェック（塗り残し・誤共有）を実務に入れられる
 4) 非送信設計の価値と限界を誤解なく説明できる
 
 【絶対条件】
-- 1記事1テーマ（mask実践）を守る
+- 1記事1テーマ（赤入れ実践）を守る
 - 断定禁止（100%安全、完全匿名化、絶対）
-- 「スタンプだけで機密が隠れる」と読める表現は禁止
+- 「スタンプや枠だけで機密が隠れる」と読める表現は禁止
 - 競合誹謗禁止
 - 法的断定をしない
+- 現行UIに無い機能を「赤入れの機能」として断定しない（スタンプは一般的な落とし穴例として可）
 
 【必須で入れる要素】
 1. 冒頭フック（「隠したつもり」で流出しそうになった体験）
-2. 3機能の使い分け表（黒塗り / モザイク / スタンプ）
-3. 実務フロー（読込 → 加工 → 見直し → 出力）
-4. ありがちミス3つと回避策
-5. 5分チェックリスト（共有前チェック）
-6. SUGUDASU文脈（非送信設計の説明。ただし過剰断定しない）
-7. 次回 #9（webp-to-jpg実践）への自然な予告
+2. 秘匿3機能の使い分け表（黒塗り / ぼかし / モザイク）
+3. 矢印・枠・楕円は注記であり秘匿の代替ではない、という一文
+4. 実務フロー（読込 → 加工 → 見直し → 出力）
+5. ありがちミス3つと回避策
+6. 5分チェックリスト（共有前チェック）
+7. SUGUDASU文脈（非送信設計の説明。ただし過剰断定しない）
+8. 次回 #9（webp-to-jpg実践）への自然な予告
 
 【本文トーン】
 - 丁寧で短文
@@ -71,16 +79,17 @@
 
 【CTAリンク（固定）】
 - https://sugudasu.com/statements?utm_source=note&utm_medium=social&utm_campaign=note_browser_series
-- https://sugudasu.com/mask?utm_source=note&utm_medium=social&utm_campaign=note_browser_series
+- https://sugudasu.com/annotate?utm_source=note&utm_medium=social&utm_campaign=note_browser_series
 - https://sugudasu.com/webp-to-jpg?utm_source=note&utm_medium=social&utm_campaign=note_browser_series
 - https://sugudasu.com/normalize?utm_source=note&utm_medium=social&utm_campaign=note_browser_series
 - https://sugudasu.com/updates
 
 【自己監査フォーマット】
-- mask実践テーマから逸脱していないか
+- 赤入れ実践テーマから逸脱していないか
+- mask / マスク表記が残っていないか
 - #7との重複が過多でないか
 - 断定表現がないか
-- スタンプ単体の危険が明確か
+- スタンプ・矢印単体の危険が明確か
 - 次回 #9 への橋渡しが明確か
 ```
 
@@ -88,7 +97,7 @@
 
 ## Cursor側メモ（受領後）
 
-- 「スタンプ単体不可」の表現が本文とチェックリストで一致しているか確認
+- 「スタンプ／枠単体不可」の表現が本文とチェックリストで一致しているか確認
 - 非送信の説明が過剰断定になっていれば緩和
-- `NOTE_ARTICLE_BROWSER_08_DRAFT.md` として保存
+- `NOTE_ARTICLE_BROWSER_08_DRAFT.md` として保存（修正済み稿あり）
 - #9（webp-to-jpg実践）導線を最終調整
