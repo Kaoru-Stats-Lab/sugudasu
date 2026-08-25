@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-08-14",
+  "updatedAt": "2026-08-22",
   "disclaimer": "カテゴリ定義の正本は data/categories.json。本ファイルは tools[] · categoryCompare（statements 比較表）のみ。",
   "ssot": "docs/notes/DEV_TRANSPARENCY_RULES.md · data/categories.json · scripts/verify-statements-product.mjs",
   "tools": [
@@ -177,7 +177,7 @@
       "productName": "SUGUDASU 余白トリム",
       "file": "clipboard-trim.html",
       "inputHandling": "クリップボード画像 · 端末内",
-      "promiseNote": "余白自動除去 · PNGコピーのみ · 保存なし"
+      "promiseNote": "余白自動除去 · PNGコピー/保存 · 非送信"
     },
     {
       "toolId": "watermark",

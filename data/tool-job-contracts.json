@@ -130,8 +130,8 @@
     "clipboard-trim": {
       "job": true,
       "inputs": ["clipboard_image", "paste"],
-      "outputs": ["copy"],
-      "primary_job": "余白トリム画像をコピー"
+      "outputs": ["copy", "download"],
+      "primary_job": "余白トリム画像をコピー/保存"
     },
     "watermark": {
       "job": true,

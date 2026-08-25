@@ -1,5 +1,5 @@
 /**
- * clipboard-trim — Ctrl+V → 余白除去 → PNGコピー
+ * clipboard-trim — Ctrl+V → 余白除去 → PNGコピー / 保存
  */
 import {
   canvasToPngBlob,
@@ -13,11 +13,14 @@ const els = {
   fileInput: /** @type {HTMLInputElement|null} */ (document.getElementById('ct-file')),
   preview: /** @type {HTMLCanvasElement|null} */ (document.getElementById('ct-preview')),
   copyBtn: document.getElementById('ct-copy'),
+  downloadBtn: document.getElementById('ct-download'),
   msg: document.getElementById('ct-msg'),
 };
 
 /** @type {HTMLCanvasElement|null} */
 let trimmed = null;
+/** @type {string} */
+let sourceName = 'trimmed.png';
 
 function setMsg(text, isError = false) {
   if (!els.msg) return;
@@ -82,11 +85,18 @@ async function loadPastedImage(file) {
       }
     }
     trimmed = out;
+    sourceName = file.name || 'trimmed.png';
     showPreview(out);
   } catch {
     trimmed = null;
     setMsg('画像の読み込みに失敗しました', true);
   }
+}
+
+function outputFilename() {
+  const base = (sourceName || 'trimmed.png').split(/[/\\]/).pop() || 'trimmed.png';
+  const stem = base.replace(/\.[^.]+$/, '') || 'trimmed';
+  return `${stem}-trim.png`;
 }
 
 async function copyPng() {
@@ -95,7 +105,7 @@ async function copyPng() {
     return;
   }
   if (!supportsImageClipboardWrite()) {
-    setMsg('このブラウザでは画像コピーに対応していません', true);
+    setMsg('このブラウザでは画像コピーに対応していません。PNGを保存をお試しください', true);
     return;
   }
   try {
@@ -112,7 +122,35 @@ async function copyPng() {
     });
     setMsg('PNGをコピーしました');
   } catch {
-    setMsg('このブラウザでは画像コピーに対応していません', true);
+    setMsg('このブラウザでは画像コピーに対応していません。PNGを保存をお試しください', true);
+  }
+}
+
+async function downloadPng() {
+  if (!trimmed) {
+    setMsg('画像を貼り付けてください', true);
+    return;
+  }
+  try {
+    const blob = await canvasToPngBlob(trimmed);
+    const name = outputFilename();
+    // DECISION: コピーが主CTA（PPT貼付）。保存は提出フォーム向けの持ち帰り副経路。サーバーへは送らない。
+    if (globalThis.SG_ANALYTICS?.downloadBlobTracked) {
+      globalThis.SG_ANALYTICS.downloadBlobTracked(blob, name, 'download');
+    } else {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+    setMsg('ダウンロードを開始しました');
+  } catch {
+    setMsg('PNGの保存に失敗しました', true);
   }
 }
 
@@ -164,6 +202,12 @@ if (els.copyBtn) {
   });
 }
 
-if (!supportsImageClipboardWrite() && els.copyBtn) {
-  setMsg('このブラウザでは画像コピーに対応していません', true);
+if (els.downloadBtn) {
+  els.downloadBtn.addEventListener('click', () => {
+    downloadPng();
+  });
+}
+
+if (!supportsImageClipboardWrite()) {
+  setMsg('このブラウザでは画像コピーに対応していません。PNGを保存をお使いください');
 }

@@ -280,9 +280,9 @@
       "inNav": true,
       "navOrder": 10.65,
       "name": "クリップボード余白自動除去",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "stage": "alpha",
-      "statusNote": "Ctrl+V → 余白自動除去 → PNGコピー · 非送信 · CLIPBOARD_TRIM_SPEC.md",
+      "statusNote": "Ctrl+V → 余白自動除去 → PNGコピー/保存 · 非送信 · CLIPBOARD_TRIM_SPEC.md",
       "categoryId": "media"
     },
     "watermark": {

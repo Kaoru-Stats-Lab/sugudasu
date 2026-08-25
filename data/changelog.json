@@ -34,6 +34,29 @@
       "rollup": "image-trim-fixed-frame-20260825"
     },
     {
+      "id": "clipboard-trim-png-download-20260822",
+      "date": "2026-08-22",
+      "type": "feature",
+      "audience": "public",
+      "title": "余白トリム — PNGを保存できるようにした",
+      "body": "余白を落としたあと、これまでどおりコピーできるほか、PNGファイルとしても保存できます。提出フォームなど、ファイルが必要なときに使えます。処理はブラウザ内です。",
+      "tools": [
+        "clipboard-trim"
+      ]
+    },
+    {
+      "id": "clipboard-trim-png-download-internal-20260822",
+      "date": "2026-08-22",
+      "type": "feature",
+      "audience": "internal",
+      "title": "clipboard-trim: クライアント完結の PNG ダウンロード（副CTA）",
+      "body": "ct-download · downloadBlobTracked。Copy 主・保存副。FAQ/statements/SPEC のコピー専用を是正。CASE-2026-013。",
+      "tools": [
+        "clipboard-trim"
+      ],
+      "rollup": "clipboard-trim-png-download-20260822"
+    },
+    {
       "id": "invoice-a8-yayoi-internal-20260819",
       "date": "2026-08-19",
       "type": "improve",

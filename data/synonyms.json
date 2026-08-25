@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-08-14",
+  "updatedAt": "2026-08-22",
   "ssot": "docs/notes/HUB_IA_REFRESH_V2.md · docs/notes/BRAND_NORMALIZE.md",
   "disclaimer": "検索同義語（toolId ルーティング補助）。UI 表示名・conceptName は変えない。ブランド語正規化は brand-normalize.json / search-thesaurus.json。意図マップは tool-intent-map.json。自由入力の検索キーワードは Analytics に送らない。",
   "entries": [
@@ -12,6 +12,7 @@
     { "terms": ["ウェブ画像", "ネットの画像", "ブラウザの画像", "サイト上の画像", "ホームページの画像"], "toolIds": ["clipboard-trim"] },
     { "terms": ["右クリックコピー", "直コピー", "保存せずコピー", "保存なしコピー"], "toolIds": ["clipboard-trim"] },
     { "terms": ["ダウンロードフォルダ", "PC汚したくない", "ファイル保存しない"], "toolIds": ["clipboard-trim"] },
+    { "terms": ["余白トリム ダウンロード", "余白 PNG保存", "スクショ PNG保存"], "toolIds": ["clipboard-trim"] },
     { "terms": ["ぼかし", "黒塗り", "機密", "マスキング", "スクショ", "スクリーンショット", "赤入れ", "注釈"], "toolIds": ["annotate"] },
     { "terms": ["透かし", "ウォーターマーク"], "toolIds": ["watermark"] },
     { "terms": ["PDF", "埋め込み画像"], "toolIds": ["pdf-images"] },
