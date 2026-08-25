@@ -2,16 +2,16 @@
 
 **日付:** 2026-08-09  
 **入力プロンプト:** [`docs/prompts/smart-diff-content-outline-chatgpt-COPYPASTE.md`](../../../prompts/smart-diff-content-outline-chatgpt-COPYPASTE.md)  
-**状態:** 実務ガイド公開準備（`/guides/document-change-review`）· note / Zenn 未着手  
+**状態:** 実務ガイド公開済（`/guides/document-change-review`）· note: Gemini プロンプト準備済 · Zenn 未着手  
 **提督判断:** 下表「採用方針」を正とする。ChatGPT の総合 PASS を採用。尖った少数意見は任意。
 
 ## 採用方針（提督）
 
 | 媒体 | 判定 | 執筆前に骨子へ入れる最小差分 |
 |------|------|------------------------------|
-| 実務ガイド | **PASS · 最優先** | 冒頭近くに分岐。利用場面に確認・共有・改定確認を1〜2語。PDF限界＝選択判断の一部 |
-| note | **PASS · 次点** | 「全部読み直す」を冒頭に残す。Diff との差は1節で止める。少数意見1（紹介記事にしない）は **採用推奨** |
-| Zenn | **PASS · 最後** | OCRしない / Candidate≠Change を中心に。SLIR は境界説明に限定。少数意見2（OCR主役）は **採用推奨** |
+| 実務ガイド | **PASS · 済** | 冒頭近くに分岐。利用場面に確認・共有・改定確認を1〜2語。PDF限界＝選択判断の一部 |
+| note | **PASS · 貼付可** | [`NOTE_ARTICLE_SMART_DIFF_DRAFT.md`](../NOTE_ARTICLE_SMART_DIFF_DRAFT.md) · Diff 姉妹 [`NOTE_ARTICLE_DIFF_DRAFT.md`](../NOTE_ARTICLE_DIFF_DRAFT.md) |
+| Zenn | **PASS · ドラフト v2** | 対比×エンジン×載せないAI · [`ZENN_ARTICLE_SMART_DIFF_DRAFT.md`](../ZENN_ARTICLE_SMART_DIFF_DRAFT.md) · DX本質は別（Identity §6.1） |
 
 **書かない（再確認）:** 全文読まなくてよい · 上位版 Diff · OCR予定 · AI判断
 

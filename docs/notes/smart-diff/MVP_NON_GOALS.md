@@ -21,6 +21,7 @@
 - Redline 完全再現（Phase2）
 - Move / Conflict UI
 - サーバ側 compute / OCR API / 登録必須
+- **クライアント側 embedding / 軽量 WASM AI**（例: Ternlight 級）による意味マッチや判断補助 — 検討したが MVP 非採用（[`../SUGUDASU_IDENTITY_EXPLORATION_BASE.md`](../SUGUDASU_IDENTITY_EXPLORATION_BASE.md) §4.5）
 
 ---
 
