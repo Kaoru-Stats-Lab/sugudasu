@@ -113,7 +113,7 @@ changelog 粒度は [`DEV_TRANSPARENCY_RULES.md`](DEV_TRANSPARENCY_RULES.md)。
 
 | 見える文字 | 層 | 例 |
 |------------|-----|-----|
-| 本文 · 表 · FAQ | 概念名 | 請求書 · マスク · 見積会議 |
+| 本文 · 表 · FAQ | 概念名 | 請求書 · 赤入れ · 見積会議 |
 | ヘッダー · hub | プロダクト名 | SUGUDASU 請求書 |
 | `href` のみ | id | `href="/invoice"` |
 
@@ -186,7 +186,7 @@ changelog 粒度は [`DEV_TRANSPARENCY_RULES.md`](DEV_TRANSPARENCY_RULES.md)。
 | 悪い | よい |
 |------|------|
 | `docs/notes/GUIDES_CONTENT_STRATEGY.md（リポジトリ内）` | 削除 |
-| `` `/invoice`, `/mask` `` | 請求書 · マスク のリンク |
+| `` `/invoice`, `/annotate` `` | 請求書 · 赤入れ のリンク |
 | `正本: docs/notes/SYNC_ENV_KEYS.md` | 削除。設定未完了なら問い合わせ導線 |
 | h1 を「Diff Workbench」だけにする | h1 は仕事語 · FAQ で「Diff（差分比較）」 |
 | Diff をサイトから全部消す | **しない**（SEO 損失） |

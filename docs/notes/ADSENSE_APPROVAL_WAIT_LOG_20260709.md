@@ -60,6 +60,21 @@
 
 ---
 
+## 2026-08-13 追記 — 再不合格（第2回 · 同じラベル）
+
+| 項目 | 値 |
+|------|-----|
+| 承認状況 | **サイトは広告を表示できない状態** |
+| 詳細 | **有用性の低いコンテンツ**（ポリシー違反） |
+| 所有権 / ads.txt | 確認済 |
+| ガイド本数 | **14**（第1回監査時は約8） |
+
+**正本:** [`ADSENSE_REJECTION_LOG_20260813.md`](ADSENSE_REJECTION_LOG_20260813.md) · Gemini R2 [`../prompts/adsense-low-value-r2-gemini-COPYPASTE.md`](../prompts/adsense-low-value-r2-gemini-COPYPASTE.md)
+
+**読み:** ガイド増だけでは不足。ツール殻の thin 比率 · Hub 入口 · インデックス / 終了URL を疑う。**いま再申請ボタンは押さない。**
+
+---
+
 ## 実行チェックリスト（更新版）
 
 ### フェーズ1: 即時設定（完了）

@@ -106,6 +106,7 @@ Hub が **やらないこと**:
 - 約束の詳細（→ `/statements`）
 - 更新内容の告知本文（→ `/updates`）
 - 関連ツールの自動レコメンド（→ Product 側 · `relations.json` は Phase 2 保留）
+- DONE後の「次の1本」は Hub ではなく Product · [`TOOL_NEXT_PATH_SPEC.md`](../../notes/TOOL_NEXT_PATH_SPEC.md)（編集固定 · 履歴禁止）
 
 ## 2.2 情報要素の判定（憲法照合）
 

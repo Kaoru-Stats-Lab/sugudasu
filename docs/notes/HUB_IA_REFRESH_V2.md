@@ -58,7 +58,8 @@ Hub は「探す場所」、Product は「作業する場所」。データ（SS
 | `data/search-dictionary/{toolId}.json` | Jobs / aliases / mistakes |
 | `data/hub-search-bundle.json` | ビルド生成 · Hub が fetch |
 | `data/hub-cards.json` | blurb + **badges**（status / spec / popular）。eyebrow・meta 廃止 |
-| `data/relations.json` | 関連ツール（Phase 2 · Hub 未使用） |
+| `data/relations.json` | 関連ツール（Phase 2 · Hub 未使用 · 多対多） |
+| `data/tool-next-path.json` | DONE後の次の1本（編集固定 · [`TOOL_NEXT_PATH_SPEC.md`](TOOL_NEXT_PATH_SPEC.md)） |
 | `data/statements-product.json` | tools[] + categoryCompare |
 
 ### カードコピー（JTBD blurb）
@@ -146,8 +147,9 @@ Agent / Cursor は UI 実装のついでに次を勝手に変えない:
 ## Analytics
 
 - 既存 GA4 維持
-- 許可イベント例: `search_used` · `category_selected` · `favorite_*` · `recent_opened` · `product_opened`
+- 許可イベント例: `search_used` · `category_selected` · `favorite_*` · `recent_opened` · `product_opened` · **`tool_job_done`**（完了ファネル）
 - **検索キーワード本文は送らない**
+- 開封→完了の契約正本: [`PRODUCT_USAGE_ANALYTICS.md`](PRODUCT_USAGE_ANALYTICS.md)
 
 ## 以降（参考）
 

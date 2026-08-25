@@ -46,7 +46,7 @@
 | video-frame | Bake-Download | - | | 1 | 0 | Y | custom | | 独自破線DnD |
 | annotate | Canvas-Copy | shared |  | 0 | 0 | Y | sg | | P0-3: lead を手動持ち帰りへ · P0-4 drop確認 · status通知化済 |
 | image-trim | Canvas-Copy | shared | | 1 | 0 | Y | sg | | |
-| clipboard-trim | Canvas-Copy | shared | | 0 | 0 | Y | sg | | Ctrl+V 入口が主 |
+| clipboard-trim | Canvas-Copy | shared | | 0 | 0 | Y | sg | | Ctrl+V 入口が主 · S2 PNG保存 |
 | watermark | Bake-Download | maybe | | 0 | 0 | Y | sg | | ZIP成果物 |
 | pdf-fill | Bake-Download / Continue | maybe | | 0 | 0 | Y | sg | Calm局所 | 提出完成≠コピー · Calm UX |
 | pdf-images | Bake-Download | maybe | | 0 | 0 | Y | sg | | |

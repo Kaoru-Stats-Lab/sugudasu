@@ -159,9 +159,21 @@ Property: Measurement ID **`G-WBB6PTTYF7`**（shell 正本）。
 
 ### 5.1 ADC（提督 · 一度だけ）
 
+> **2026-08-13 注意:** Google の **デフォルト gcloud クライアント**に対し `analytics.readonly` 等がブロックされることがある（画面:「このアプリはブロックされます」· gcloud WARNING: scopes blocked for default client ID）。  
+> その場合は下の **代替**へ。素の `gcloud auth application-default login`（スコープ無し）だけでは Analytics MCP は足りない。
+
 ```powershell
+# Analytics 読み取り（+ 必要なら edit）— PowerShell は scopes をダブルクォート必須
 gcloud auth application-default login --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/analytics.edit"
 ```
+
+**ブロックされたときの代替（優先順）**
+
+1. **GA4 UI** — 探索レポート `SUGUDASU · tool open→start→done funnel`（§4.3）をエクスポートし Agent に貼る（API不要）  
+2. **独自 OAuth クライアント** — Cloud Console で Desktop/Installed アプリを作り、`gcloud auth application-default login --client-id-file=...`（[ADC troubleshooting](https://docs.cloud.google.com/docs/authentication/troubleshoot-adc#access_blocked_when_using_scopes)）  
+3. **サービスアカウント** — GA4 プロパティに閲覧者追加 · JSON キーを ADC に（運用は提督のみ）
+
+Cursor 再起動後、Agent に「GA4 のアカウント一覧を取って」→ `get_account_summaries` が通れば OK。
 
 ### 5.2 週次プロンプト
 

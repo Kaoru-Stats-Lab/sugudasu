@@ -4,6 +4,8 @@
 **ステータス:** **v0.1 公開済**（アルゴリズム深統合はしない · 既定ONは FB 後の仕様改訂時のみ）  
 **対象:** 既存 `tools/diff.html` · `assets/diff-app.js`（id `diff` · URL `/diff`）  
 **ロードマップ:** `data/roadmap.json` · `diff-normalize-option`（scheduled · 残タスクは既定ON判断のみ）  
+**Smart Diff 設計索引:** [`smart-diff/DESIGN_PACK_MANIFEST.md`](smart-diff/DESIGN_PACK_MANIFEST.md) · EG Pilot（凍結） [`ENGINEERING_GOVERNANCE.md`](ENGINEERING_GOVERNANCE.md) · 未決 [`../prompts/engineering-governance-open-judgments-COPYPASTE.md`](../prompts/engineering-governance-open-judgments-COPYPASTE.md)  
+**設計監査（Smart Diff 強化前）:** `docs/prompts/smart-diff-architecture-validation-COPYPASTE.md`（Architecture Validation · コードレビューではない）  
 **レビュー:** Grok / GPT / Claude / Gemini（同一仕様 · 2026-07-17）  
 **関連:** `PRODUCT_IDEA_JUDGMENT_LEDGER.md` T22 · `NORMALIZE_TEXT_TOOL_SPEC.md`（境界のみ · 同居しない）
 

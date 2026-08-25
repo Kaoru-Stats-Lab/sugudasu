@@ -137,9 +137,21 @@
 - 巨大配列の「次の200件を見る」ページング
 - Worker によるパース/検索オフロード
 
+## 7b. 姉妹フォーマット（HOLD · 2026-08-14）
+
+**正本の判定:** [`PRODUCT_IDEA_JUDGMENT_LEDGER.md`](PRODUCT_IDEA_JUDGMENT_LEDGER.md) **§21**
+
+| 候補 | いま | 再燃の芽 |
+|------|------|----------|
+| XML構造（同ジョブ） | **作らない** | 基幹・SOAP 連携担当の繰り返しFB |
+| HTML構造（同ジョブ） | **作らない** | AI が吐く HTML の確認・箇所コピー需要の増加 |
+
+どちらも「貼る・見る・探す・コピー」に閉じられないなら Reject。編集・ライブプレビュー・自動修復は OUT。
+
 ---
 
 ## 8. 関連
 
 - 命名: `data/tool-registry.json` · `conceptName` = JSON構造 · `productName` = SUGUDASU JSON構造  
-- Playbook: `docs/notes/TOOL_NAMING_AGENT_PLAYBOOK.md` §1.5
+- Playbook: `docs/notes/TOOL_NAMING_AGENT_PLAYBOOK.md` §1.5  
+- 姉妹 HOLD: 台帳 §21 · 本節 §7b
