@@ -57,6 +57,9 @@ SUGUDASU は **仕事そのものを行わない。** 操作 · 段取り · 整
 - [`CASE-2026-009`](./CASE_LAW.md#case-2026-009) 漢字拡大（同一 JTBD のコモディティは Domain に乗っても作らない）
 - [`CASE-2026-010`](./CASE_LAW.md#case-2026-010) Clip Stash × Edge Drop（卓上・出口。管理一式は移植しない）
 - [`CASE-2026-011`](./CASE_LAW.md#case-2026-011) PowerToys 一式移植 Reject · OCR Reject · 新規 HTML 0
+- [`CASE-2026-012`](./CASE_LAW.md#case-2026-012) TXT-Crypter 型テキスト暗号URLはコア Reject · 技法≠製品GO
+- [`CASE-2026-013`](./CASE_LAW.md#case-2026-013) 余白トリム PNG保存 · コピー専用は HOW
+- [`CASE-2026-014`](./CASE_LAW.md#case-2026-014) SVG→PNG 独立ツール HOLD · 既存URL混在 Reject
 
 ---
 
@@ -332,6 +335,7 @@ Product Constitution 判定順（Persona → Pain → …）
 - [`CASE-2026-003`](./CASE_LAW.md#case-2026-003) Annotate
 - [`CASE-2026-010`](./CASE_LAW.md#case-2026-010) Clip Stash × Edge Drop
 - [`CASE-2026-011`](./CASE_LAW.md#case-2026-011) PowerToys 一式 · OCR · 新規 HTML 0
+- [`CASE-2026-012`](./CASE_LAW.md#case-2026-012) TXT-Crypter 型テキスト暗号URL · カテゴリ期待
 
 ---
 
@@ -339,6 +343,8 @@ Product Constitution 判定順（Persona → Pain → …）
 
 | 日付 | 内容 |
 |------|------|
+| 2026-08-22 | C-01 関連判例に CASE-2026-013（持ち帰り経路）· CASE-2026-014（SVG→PNG HOLD · 汎用変換は Hub Value にしない） |
+| 2026-08-15 | C-01 · C-10 関連判例に CASE-2026-012（TXT-Crypter 型テキスト暗号URLはコア Reject · 技法≠製品GO） |
 | 2026-08-15 | C-01 · C-10 関連判例に CASE-2026-011（PowerToys 一式移植しない · OCR Reject · 新規 HTML 0） |
 | 2026-08-15 | C-01 · C-10 関連判例に CASE-2026-010（仮置き × Edge Drop · 出口は戻す · 管理一式は移植しない） |
 | 2026-08-14 | C-01 · C-03 関連判例に CASE-2026-009（漢字拡大 · Hub Value · 端末は主軸にしない） |

@@ -2,7 +2,7 @@
 
 **役割:** 憲法上の重要判断（Judicial Decision）を蓄積する  
 **役割でないもの:** 設計選択の ADR · 実装手順 · 憲法改正案  
-**更新:** 2026-08-15  
+**更新:** 2026-08-22  
 **義解:** [`CONSTITUTION_COMMENTARY.md`](./CONSTITUTION_COMMENTARY.md)  
 **解釈手順:** [`LEGAL_INTERPRETATION_GUIDE.md`](./LEGAL_INTERPRETATION_GUIDE.md)
 
@@ -44,6 +44,8 @@
 | [CASE-2026-010](#case-2026-010) | Clip Stash × Edge Drop 事件 | **Reject**（Drop移植・管理）· **GO**（出口DnD・確認Preview） | WHY · Domain · Anti · C-10 |
 | [CASE-2026-011](#case-2026-011) | PowerToys 摩擦・新規HTML 事件 | **Reject**（一式移植・OCR・OS常駐・仮置きAdaptボタン）· 本件新規HTML 0 · Crop等は着手不可 · PARKは範囲+トリガー | WHY · Domain · Anti · C-10 · F5 |
 | [CASE-2026-012](#case-2026-012) | TXT-Crypter 型テキスト暗号URL 事件 | **Reject**（コア新規暗号URLツール · 仮置き暗号退避 · Wiki埋め込み主座）· Vault Reject · 技法≠製品GO | Persona · Domain · Anti · C-10 · Product · CASE-009 |
+| [CASE-2026-013](#case-2026-013) | 余白トリム PNG保存事件 | **条件付き合憲**（コピー主 · 保存副 · サーバー非保存） | 存在様式 · Anti §14 · Copy-First · F2/F5 |
+| [CASE-2026-014](#case-2026-014) | SVG→PNG カタログ事件 | **HOLD**（独立ツール）· **Reject**（既存変換/トリムへ混在 · オールインワン） | Persona · Domain · CASE-009 · 1 Pain · M3 |
 
 ---
 
@@ -484,6 +486,89 @@ F1〜F4 の技法相似と製品 Domain の一致は別物。判定を仕組み�
 **関連Product:** 不採用（コア暗号URLツール）· `clip-stash`（暗号退避しない）· マスク/赤入れ（画像の隠す。テキスト暗号保管ではない）· `secret/file-transfer`（別判定の Secret · 本件でコア化しない）
 
 **原料:** [`logs/2026-08-15_txt_crypter_url_crypto.md`](./logs/2026-08-15_txt_crypter_url_crypto.md)
+
+---
+
+## CASE-2026-013
+
+**事件名:** 余白トリム PNG保存事件
+
+**争点:**  
+`clipboard-trim`（余白トリム）の v0.1 は「クリップボードへの PNG コピー専用 · ダウンロード不可」だった。提出フォームや他サービスへファイルで渡すため、ブラウザ内 PNG 保存を足してよいか。コピー専用は憲法上の禁止か、MVP の HOW か。
+
+**立法事実:**  
+- 資料貼付（PowerPoint 等）はクリップボードが最短であり、最強ジャーニーは変わらない。  
+- 掲載サイト・申請フォームはクリップボード画像を受けず、ファイル選択を要求する。コピー専用だと別変換サービスを経由する。  
+- 保存は `Blob` + ローカルダウンロード。サーバー保存・履歴・ライブラリではない。  
+- Anti §14 は「結果をコピー・印刷・ダウンロードして、元の仕事へ戻れるようにします」と列挙している。  
+- CASE-2026-007 の Copy-First はチャネルへ送らない責任分界であり、「コピー以外の持ち帰り禁止」ではない。
+
+**適用条文:**  
+存在様式（結果を持ち帰る）· Domain（受け渡せる状態）· Anti §11（複雑にしない）· Anti §14（囲い込まない · ダウンロード列挙）· CASE-2026-002（管理 Reject / 戻す GO）· CASE-2026-007（Copy-First）· F2 · F5
+
+**判決:**  
+**条件付き合憲（GO）** — クライアント完結の PNG 保存を副 CTA として足してよい。  
+**条件:** 主 CTA は「PNGをコピー」のまま。履歴・一覧・サーバー保存・チャネル送信は入れない。v0.1 の「DL 不可」は憲法ではなく MVP 範囲である。
+
+**理由:**  
+前工程は「余白を落として次へ渡す」こと。クリップボードは一経路に過ぎない。ファイルが必要な相手へ渡せないのは Domain（受け渡せる状態）の欠落であり、別サービスへ迂回させるのは Persona（隣の同僚）に反する。ダウンロードはサーバー非送信を弱めず、囲い込みにもならない。ボタン増はコピー主・保存副の二択に限り、管理 UI 化しない。
+
+**今後への影響:**  
+画像ツールの「コピー専用」は既定の憲法ではない。持ち帰り経路の追加は、主 CTA が手元化のまま・非送信・非管理である限り合憲。憲法本文は改正しない。
+
+**関連ADR:** なし（憲法判断）。HOW は [`CLIPBOARD_TRIM_SPEC.md`](../notes/CLIPBOARD_TRIM_SPEC.md) v0.2。
+
+**関連Product:** `clipboard-trim` · 隣接先例 `image-trim`（コピー/保存）· `stamp`（PNG保存）
+
+**原料:** [`logs/2026-08-22_clipboard_trim_download.md`](./logs/2026-08-22_clipboard_trim_download.md)
+
+---
+
+## CASE-2026-014
+
+**事件名:** SVG→PNG カタログ（営業・事務の遭遇）事件
+
+**争点:**  
+1. ブラウザ内 SVG→PNG は F1〜F5 に乗るから、コア新規 HTML として GO か。  
+2. 提出フォームが PNG しか受けない事実は、独立変換ツールの立法事実になるか。  
+3. `webp-to-jpg` または余白トリムに SVG 入力を足してよいか。  
+4. Web 職が否応なく SVG に当たることは、営業・事務ペルソナの Pain と同じか。
+
+**立法事実:**  
+- 2026-07-18 台帳は独立 SVG→PNG を HOLD（M3 高 · 非送信差別化が弱い）。次手は `png-to-webp`（P1）。  
+- 提出フォームがファイル（多くは PNG）を要求する事実は実在する。余白トリムは CASE-2026-013 で保存経路を足した。提出容量・長辺は 11/15 Park（Q-09）。  
+- Web 職はアイコン・コンポーネントとして毎日 SVG に当たる。営業・事務は拡張子名で探さない。出会うのは広報のロゴキット、サイトから保存したマーク、印刷入稿、たまに Office の図保存。日常の「貼れない画像」の主犯は WebP（ブラウザ保存）である。検索語は「SVG変換」ではなく「ロゴ パワポ 貼れない」。  
+- `webp-to-jpg` の勝ち筋は「相手の Excel / 古い Office が WebP を弾く」という場面が先にあったこと。汎用「SVG PNG 変換」は Convertio 型の紅海（CASE-2026-009 と同型）。  
+- SUGUDASU グラフは SVG を主出力とするが、資料貼付は PNG でも閉じる。グラフユーザーのために変換サイトを新設する必要はない。  
+- GIF / SVG / PDF を束ねる圧縮サイト化は既 Reject。`svg-opt` は vibe PARK。  
+- ディレクトリ掲載など n=1 の提出は Hub Value にならない。
+
+**適用条文:**  
+WHY（前工程）· Persona（隣の同僚 · 営業・事務が主役）· Domain（受け渡し）· Anti §9・§11（提案しすぎない · 複雑にしない）· Product（判定順 · 1 Pain = 1 URL · ブラウザでできるだけでは採用しない）· CASE-2026-009（Hub Value 非採用 · 汎用変換は仕事系列だけでは GO しない）· CASE-2026-013（持ち帰り経路 ≠ 新規変換 URL）· F1〜F7 · 市場 M1 / M3
+
+**判決:**
+
+| 争点 | 判決 |
+|------|------|
+| 独立コア HTML（`svg-to-png` 等） | **HOLD**（今作らない。市場再調査まで ID を切らない） |
+| 提出フォームが PNG 必須 | 変換サイト新設の立法事実にしない。持ち帰り（013）または提出条件（Q-09 Park） |
+| `webp-to-jpg` / 余白トリムへ SVG 入力 | **Reject**（1 Pain 違反） |
+| オールインワン形式変換 · GIF/SVG/PDF 束ね | **Reject**（維持） |
+| Web 職の日常 SVG | コアペルソナの Pain と同一視しない |
+| グラフ SVG 主出力 | 既存 Graph の PNG で閉じる。本件で変換 URL を足さない |
+| 憲法本文 | 改正しない |
+
+**理由:**  
+形式を揃えて次へ渡すことは前工程であり、独立ツールは憲法上 Reject ではない。しかし「SUGUDASUっぽい」（非送信・3分・Canvas）は競合も満たす。営業・事務の遭遇は低頻度で名前が付かない。Web 職の否応ない遭遇をカタログ拡大の理由にすると、CASE-009 の Hub Value と同型になる。提出先がファイルを要求する痛みは、すでに保存経路と提出条件 Park で捌いている。既存 URL に SVG を足すと WebP 場面とロゴ場面が混ざり、1 Pain を壊す。
+
+**今後への影響:**  
+GO に変わる条件は、営業・事務（P-C 資料職人）が **Convertio に預けられない** 反復場面（機密ロゴ・組織図）と、検索または現場の証明が揃ったとき。証明は Web 職の便宜や n=1 掲載では足りない。再審は立法事実の変更 + 本ログ更新。`png-to-webp` より先に着手しない。
+
+**関連ADR:** なし（憲法判断）。市場台帳は [`PRODUCT_IDEA_JUDGMENT_LEDGER.md`](../notes/PRODUCT_IDEA_JUDGMENT_LEDGER.md) §1-2 · §26。
+
+**関連Product:** 不採用（独立 `svg-to-png` · 今）· `webp-to-jpg`（WebP のみ維持）· `clipboard-trim`（余白。形式変換しない）· `graph`（PNG で閉じる）· 提出条件 HOW（Q-09 Park）
+
+**原料:** [`logs/2026-08-22_svg_to_png.md`](./logs/2026-08-22_svg_to_png.md) · 同日 [`logs/2026-08-22_constitution_review.md`](./logs/2026-08-22_constitution_review.md)
 
 ---
 
